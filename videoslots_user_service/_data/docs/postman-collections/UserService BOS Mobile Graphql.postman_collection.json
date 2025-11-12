@@ -1,0 +1,598 @@
+{
+	"info": {
+		"_postman_id": "9bad74c5-f444-4ce8-97a4-e667e74e9fc1",
+		"name": "UserService BOS Mobile Graphql Copy 2",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "22640453"
+	},
+	"item": [
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "Query FetchUser",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query FetchUser {\r\n    user(action: \"get_current\") {\r\n        id\r\n        email\r\n        username\r\n        balance\r\n        currency\r\n        country\r\n        mobile\r\n        alias\r\n        bonus_code\r\n        winloss\r\n        users_settings {   # This will return all the users_settings for this user, that are whitelisted\r\n            setting\r\n            value\r\n\t\t\t\t},\r\n\t\t\t\tsuccess,\r\n\t\tstatus\r\n\t}\r\n}",
+								"variables": ""
+							}
+						},
+						"url": {
+							"raw": "{{domain}}/graphql",
+							"host": [
+								"{{domain}}"
+							],
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Query FetchUser Extended",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query FetchUser {\r\n  user: user(action: \"get_current\") {\r\n    ...userCommonSmall\r\n    ...userSettings\r\n    __typename\r\n  }\r\n  bonuses: bonustype {\r\n    id\r\n    bonus_name\r\n    bonus_code\r\n    bonus_type\r\n    expire_time\r\n    deposit_limit\r\n    reward\r\n    __typename\r\n  }\r\n}\r\n\r\nfragment userCommonSmall on User {\r\n  id\r\n  username\r\n  alias\r\n  firstname\r\n  lastname\r\n  email\r\n  currency\r\n  balance\r\n  bos_balance\r\n  bonus_code\r\n  bonus_balance\r\n  ws_session_id\r\n  country\r\n  preferred_lang\r\n  winloss\r\n  __typename\r\n}\r\n\r\nfragment userSettings on User {\r\n  users_settings {\r\n    setting\r\n    value\r\n    __typename\r\n  }\r\n  __typename\r\n}",
+								"variables": ""
+							}
+						},
+						"url": {
+							"raw": "{{domain}}/graphql",
+							"host": [
+								"{{domain}}"
+							],
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Mutation SetBattlealiasMutation",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation setbattlealiasmutation($battleAlias: String!) {\r\n  setbattlealiasmutation(battle_alias: $battleAlias) {\r\n    success\r\n    result\r\n    __typename\r\n  }\r\n}",
+								"variables": "{\r\n\t\"battleAlias\": \"test\"\r\n}"
+							}
+						},
+						"url": {
+							"raw": "{{domain}}/graphql",
+							"host": [
+								"{{domain}}"
+							],
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Query Fetch Search Panel Data",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query FetchSearchPanelData($lang: String!) {\r\n  searchPanelData: tournamentsfilter(language: $lang) {\r\n    tournament_start_format\r\n    tournament_categories\r\n    tournament_statuses\r\n    __typename\r\n  }\r\n}",
+								"variables": "{\"lang\":\"en\"}"
+							}
+						},
+						"url": {
+							"raw": "{{domain}}/graphql",
+							"host": [
+								"{{domain}}"
+							],
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"response": [
+						{
+							"name": "Query Fetch Header Copy",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "graphql",
+									"graphql": {
+										"query": "query FetchSearchPanelData($lang: String!) {\r\n  searchPanelData: tournamentsfilter(language: $lang) {\r\n    tournament_start_format\r\n    tournament_categories\r\n    tournament_statuses\r\n    __typename\r\n  }\r\n}",
+										"variables": "{\"lang\":\"en\"}"
+									}
+								},
+								"url": {
+									"raw": "{{domain}}/graphql",
+									"host": [
+										"{{domain}}"
+									],
+									"path": [
+										"graphql"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Host",
+									"value": "127.0.0.1:8002"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 16 Oct 2023 12:26:33 GMT"
+								},
+								{
+									"key": "Date",
+									"value": "Mon, 16 Oct 2023 12:26:33 GMT"
+								},
+								{
+									"key": "Connection",
+									"value": "close"
+								},
+								{
+									"key": "X-Powered-By",
+									"value": "PHP/7.4.33"
+								},
+								{
+									"key": "Set-Cookie",
+									"value": "__Secure-PHPSESSID=9neae2jrf0j1ooiga9f1a4l1cq; expires=Mon, 16-Oct-2023 22:26:30 GMT; Max-Age=36000; path=/; domain=.videoslots.com; secure; HttpOnly; SameSite=Lax"
+								},
+								{
+									"key": "Expires",
+									"value": "Thu, 19 Nov 1981 08:52:00 GMT"
+								},
+								{
+									"key": "Pragma",
+									"value": "no-cache"
+								},
+								{
+									"key": "Cache-Control",
+									"value": "public"
+								},
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n    \"data\": {\n        \"searchPanelData\": {\n            \"tournament_start_format\": [\n                \"mp.sng\",\n                \"mp.mtt\",\n                \"mp.mymps\"\n            ],\n            \"tournament_categories\": [\n                \"mp.normal\",\n                \"mp.added\",\n                \"mp.guaranteed\",\n                \"mp.jackpot\",\n                \"mp.freeroll\"\n            ],\n            \"tournament_statuses\": [\n                \"mp.upcoming\",\n                \"mp.in.progress\",\n                \"mp.finished\"\n            ],\n            \"__typename\": \"TournamentsFilter\"\n        }\n    }\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Tournament",
+			"item": [
+				{
+					"name": "Chat",
+					"item": [
+						{
+							"name": "Query Fetch Tournament Chat",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "graphql",
+									"graphql": {
+										"query": "query FetchTournamentChat($id: Int!) {\r\n  tournamentChat: tournamentchat(tournament_id: $id) {\r\n    id\r\n    user_id\r\n    firstname\r\n    message\r\n    time\r\n    tournament_id\r\n    wstag\r\n    entry_id\r\n    created_at\r\n    only\r\n    __typename\r\n  }\r\n}",
+										"variables": "{\r\n\t\"id\": {{tournamentId}}\r\n}"
+									}
+								},
+								"url": {
+									"raw": "{{domain}}/graphql",
+									"host": [
+										"{{domain}}"
+									],
+									"path": [
+										"graphql"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Mutation Send Tournament Chat Message",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "graphql",
+									"graphql": {
+										"query": "mutation tournamentchat($id: Int!, $message: String!) {\r\n  tournamentchatmutation(tournament_id: $id, message: $message) {\r\n    success\r\n    __typename\r\n  }\r\n}",
+										"variables": "{\r\n  \"id\": {{tournamentId}},\r\n  \"message\": \"Test message\"\r\n}"
+									}
+								},
+								"url": {
+									"raw": "{{domain}}/graphql",
+									"host": [
+										"{{domain}}"
+									],
+									"path": [
+										"graphql"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Mutation Tournament Register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation tournament($id: Int!, $action: String!, $useTicket: Boolean!) {\r\n  tournament(id: $id, action: $action, use_ticket: $useTicket) {\r\n    success\r\n    result\r\n    dep_sum\r\n    wager_sum\r\n    __typename\r\n  }\r\n}",
+								"variables": "{\r\n\t\"id\": {{tournamentId}},\r\n    \"action\":\"register\",\r\n    \"useTicket\": false\r\n}"
+							}
+						},
+						"url": {
+							"raw": "{{domain}}/graphql",
+							"host": [
+								"{{domain}}"
+							],
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Mutation Tournament Unregister",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation tournament($id: Int!, $action: String!, $useTicket: Boolean!) {\r\n  tournament(id: $id, action: $action, use_ticket: $useTicket) {\r\n    success\r\n    result\r\n    dep_sum\r\n    wager_sum\r\n    __typename\r\n  }\r\n}",
+								"variables": "{\r\n\t\"id\": {{tournamentId}},\r\n    \"action\":\"unregister\",\r\n    \"useTicket\": false\r\n}"
+							}
+						},
+						"url": {
+							"raw": "{{domain}}/graphql",
+							"host": [
+								"{{domain}}"
+							],
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Mutation Tournament Rebuy",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "mutation tournamentrebuymutation($id: Int!, $action: String!) {\r\n  tournament(action: $action, id: $id) {\r\n    result\r\n    success\r\n    entry_balance\r\n    __typename\r\n  }\r\n}",
+								"variables": "{\r\n\t\"id\": {{tournamentId}},\r\n    \"action\":\"rebuy\"\r\n}"
+							}
+						},
+						"url": {
+							"raw": "{{domain}}/graphql",
+							"host": [
+								"{{domain}}"
+							],
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Query Fetch Toruanment Game Mode",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query FetchTournamentGameMode($id: Int!) {\r\n  tournament: tournament(id: $id, with_game: true, desktop_or_mobile: \"mobile\") {\r\n    ...tournamentCommons\r\n    ...tournamentDatesAndTimes\r\n    ...tournamentBetsAndSpins\r\n    ...tournamentCosts\r\n    get_race\r\n    get_loyalty\r\n    get_trophy\r\n    number_of_jokers\r\n    bounty_award_id\r\n    ...tournamentEntryInfoForTournament\r\n    __typename\r\n  }\r\n}\r\n\r\nfragment tournamentCommons on Tournament {\r\n  id\r\n  tournament_name\r\n  game_name\r\n  game_id\r\n  game_ref\r\n  status\r\n  action_button_action\r\n  category\r\n  min_players\r\n  max_players\r\n  registered_players\r\n  play_format\r\n  win_format\r\n  __typename\r\n}\r\n\r\nfragment tournamentDatesAndTimes on Tournament {\r\n  start_format\r\n  mtt_start\r\n  start_time\r\n  end_time\r\n  duration_minutes\r\n  duration_rebuy_minutes\r\n  mtt_reg_duration_minutes\r\n  mtt_late_reg_duration_minutes\r\n  __typename\r\n}\r\n\r\nfragment tournamentBetsAndSpins on Tournament {\r\n  min_bet\r\n  max_bet\r\n  bet_levels\r\n  total_spins\r\n  xspin_info\r\n  spin_m\r\n  __typename\r\n}\r\n\r\nfragment tournamentCosts on Tournament {\r\n  prize_type\r\n  prize_pool\r\n  prize_amount\r\n  cost\r\n  pot_cost\r\n  free_pot_cost\r\n  house_fee\r\n  rebuy_cost\r\n  rebuy_house_fee\r\n  rebuy_times\r\n  guaranteed_prize_amount\r\n  currency\r\n  __typename\r\n}\r\n\r\nfragment tournamentEntryInfoForTournament on Tournament {\r\n  entry {\r\n    id\r\n    result_place\r\n    spins_left\r\n    win_amount\r\n    __typename\r\n  }\r\n  __typename\r\n}",
+								"variables": "{\r\n\t\"id\": {{tournamentId}}\r\n}"
+							}
+						},
+						"url": {
+							"raw": "{{domain}}/graphql",
+							"host": [
+								"{{domain}}"
+							],
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Query Fetch Toruanment Entry",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query FetchEntry($id: Int!) {\r\n  entry: tournamententries(action: \"get_tournament_entry\", tid: $id) {\r\n    ...tournamentEntryInfoFull\r\n    __typename\r\n  }\r\n}\r\n\r\nfragment tournamentEntryInfoFull on TournamentEntry {\r\n  id\r\n  user_id\r\n  result_place\r\n  dname\r\n  spins_left\r\n  win_amount\r\n  joker\r\n  bounty\r\n  __typename\r\n}",
+								"variables": "{\r\n\t\"id\": {{tournamentId}}\r\n}"
+							}
+						},
+						"url": {
+							"raw": "{{domain}}/graphql",
+							"host": [
+								"{{domain}}"
+							],
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Query Fetch Tournaments",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query FetchTournaments($section: String, $type: String, $status: String, $searchString: String, $pageStart: Int, $pageLimit: Int, $saveFilters: Boolean) {\r\n  tournamentsPaginated: tournaments(action: \"get_listing\", desktop_or_mobile: \"mobile\", start_format: $section, category: $type, status: $status, str_search: $searchString, page_start: $pageStart, page_limit: $pageLimit, save_filters: $saveFilters) {\r\n    tournaments {\r\n      result\r\n      ...tournamentCommons\r\n      ...tournamentBetsAndSpins\r\n      ...tournamentCosts\r\n      ...tournamentDatesAndTimes\r\n      ...tournamentEntryInfoForTournament\r\n      __typename\r\n    }\r\n    number_of_tournaments\r\n    __typename\r\n  }\r\n}\r\n\r\nfragment tournamentCommons on Tournament {\r\n  id\r\n  tournament_name\r\n  game_name\r\n  game_id\r\n  game_ref\r\n  status\r\n  action_button_action\r\n  category\r\n  min_players\r\n  max_players\r\n  registered_players\r\n  play_format\r\n  win_format\r\n  __typename\r\n}\r\n\r\nfragment tournamentDatesAndTimes on Tournament {\r\n  start_format\r\n  mtt_start\r\n  start_time\r\n  end_time\r\n  duration_minutes\r\n  duration_rebuy_minutes\r\n  mtt_reg_duration_minutes\r\n  mtt_late_reg_duration_minutes\r\n  __typename\r\n}\r\n\r\nfragment tournamentBetsAndSpins on Tournament {\r\n  min_bet\r\n  max_bet\r\n  bet_levels\r\n  total_spins\r\n  xspin_info\r\n  spin_m\r\n  __typename\r\n}\r\n\r\nfragment tournamentCosts on Tournament {\r\n  prize_type\r\n  prize_pool\r\n  prize_amount\r\n  cost\r\n  pot_cost\r\n  free_pot_cost\r\n  house_fee\r\n  rebuy_cost\r\n  rebuy_house_fee\r\n  rebuy_times\r\n  guaranteed_prize_amount\r\n  currency\r\n  __typename\r\n}\r\n\r\nfragment tournamentEntryInfoForTournament on Tournament {\r\n  entry {\r\n    id\r\n    result_place\r\n    spins_left\r\n    win_amount\r\n    __typename\r\n  }\r\n  __typename\r\n}",
+								"variables": "{\r\n    \"type\":\"freeroll\",\r\n    \"status\":\"all\",\r\n    \"section\":\"all\",\r\n    \"searchString\":\"\",\r\n    \"pageLimit\":20,\r\n    \"pageStart\":0,\r\n    \"saveFilters\":false\r\n}"
+							}
+						},
+						"url": {
+							"raw": "{{domain}}/graphql",
+							"host": [
+								"{{domain}}"
+							],
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Query Fetch Game Url",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query FetchGameUrl($user_id:Int, $lang:String!,\r\n$game_ref:String!,$type:String!,$tournament_id:Int){\r\n  gameurl(user_id:$user_id,lang:$lang,\r\n    game_ref:$game_ref,\r\n    type:$type,tournament_id:$tournament_id){\r\n    url\r\n    show_battle_information\r\n    network\r\n  }\r\n}",
+								"variables": "{\r\n    \"lang\": \"EN\",\r\n    \"game_ref\": \"mgs_ladiesnite\",\r\n    \"type\": \"mobile\"\r\n}"
+							}
+						},
+						"url": {
+							"raw": "{{domain}}/graphql",
+							"host": [
+								"{{domain}}"
+							],
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Query Check battle ticket",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query checkbattleticket ($tournament_id:Int!){\r\n  isTicketAvailable: checkbattleticket(tournament_id:$tournament_id){\r\n    success\r\n    __typename\r\n  }\r\n}",
+								"variables": "{\r\n    \"tournament_id\": {{tournamentId}}\r\n}"
+							}
+						},
+						"url": {
+							"raw": "{{domain}}/graphql",
+							"host": [
+								"{{domain}}"
+							],
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Query Can Register For Tournament",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query ($tournament_id: Int!) {\r\n    can_register: tournamentscanregister(\r\n        tournament_id: $tournament_id\r\n    ) {\r\n        can_register\r\n        message\r\n    }\r\n}",
+								"variables": "{\r\n    \"tournament_id\": {{tournamentId}}\r\n}"
+							}
+						},
+						"url": {
+							"raw": "{{domain}}/graphql",
+							"host": [
+								"{{domain}}"
+							],
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Generic",
+			"item": [
+				{
+					"name": "Query LicensingStrip",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "graphql",
+							"graphql": {
+								"query": "query licensingstripSE($imgType: String) {\r\n  licensingstrip: licensingstrip(imgType: $imgType) {\r\n    elapsed_session_time\r\n    ...selfExclusion\r\n    ...selfAssessment\r\n    ...accountLimits\r\n    __typename\r\n  }\r\n}\r\n\r\nfragment selfExclusion on LicensingStrip {\r\n  self_exclusion {\r\n    url\r\n    img\r\n    __typename\r\n  }\r\n  __typename\r\n}\r\n\r\nfragment selfAssessment on LicensingStrip {\r\n  self_assessment {\r\n    url\r\n    img\r\n    __typename\r\n  }\r\n  __typename\r\n}\r\n\r\nfragment accountLimits on LicensingStrip {\r\n  account_limits {\r\n    url\r\n    img\r\n    __typename\r\n  }\r\n  __typename\r\n}\r\n",
+								"variables": "{\n  \"imgType\": \"black\"\n}"
+							}
+						},
+						"url": {
+							"raw": "{{domain}}/graphql",
+							"host": [
+								"{{domain}}"
+							],
+							"path": [
+								"graphql"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Query Fetch Header",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "graphql",
+					"graphql": {
+						"query": "query FetchHeader($lang: String!) {\r\n  headerData: mobilebosheader(lang: $lang) {\r\n    chat_link\r\n    link_to_logo\r\n    cancel_link\r\n    __typename\r\n  }\r\n}",
+						"variables": "{\"lang\":\"en\"}"
+					}
+				},
+				"url": {
+					"raw": "{{domain}}/graphql",
+					"host": [
+						"{{domain}}"
+					],
+					"path": [
+						"graphql"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Query Fetch Battle Reminder Strip",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "graphql",
+					"graphql": {
+						"query": "query FetchBattleReminderStrip {\r\n  tournaments: battlereminderstrip(desktop_or_mobile: \"mobile\") {\r\n    action_button_action\r\n    ...tournamentCommonsSmall\r\n    ...tournamentDatesAndTimes\r\n    ...tournamentEntryInfoForTournament\r\n    __typename\r\n  }\r\n}\r\n\r\nfragment tournamentCommonsSmall on Tournament {\r\n  id\r\n  tournament_name\r\n  game_name\r\n  game_id\r\n  game_ref\r\n  status\r\n  min_players\r\n  max_players\r\n  registered_players\r\n  __typename\r\n}\r\n\r\nfragment tournamentDatesAndTimes on Tournament {\r\n  start_format\r\n  mtt_start\r\n  start_time\r\n  end_time\r\n  duration_minutes\r\n  duration_rebuy_minutes\r\n  mtt_reg_duration_minutes\r\n  mtt_late_reg_duration_minutes\r\n  __typename\r\n}\r\n\r\nfragment tournamentEntryInfoForTournament on Tournament {\r\n  entry {\r\n    id\r\n    result_place\r\n    spins_left\r\n    win_amount\r\n    __typename\r\n  }\r\n  __typename\r\n}",
+						"variables": ""
+					}
+				},
+				"url": {
+					"raw": "{{domain}}/graphql",
+					"host": [
+						"{{domain}}"
+					],
+					"path": [
+						"graphql"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Query Fetch Localizer",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "graphql",
+					"graphql": {
+						"query": "query FetchLocalizer($tags: [String]!, $aliases: [String]!, $lang: String!){\r\n  localizer(tags: $tags, aliases: $aliases, lang: $lang){\r\n    alias\r\n    value\r\n    __typename\r\n  }\r\n}",
+						"variables": "{\n  \"tags\": [],\n  \"aliases\": [\n    \"trophyname.secureyourhouse_activity\"\n  ],\n  \"lang\": \"en\"\n}"
+					}
+				},
+				"url": {
+					"raw": "{{domain}}/graphql",
+					"host": [
+						"{{domain}}"
+					],
+					"path": [
+						"graphql"
+					]
+				},
+				"description": "#### Description\n\n  \nThis query fetch data from **localized_strings** in case of **tags** parameter is empty otherwise it has connection between **localized_strings** and **localized_strings_connections** tables to retrieve it by tag."
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "5354193|7283|YSmlS8LhsmEbucnzP58KzTXjal362Bq2kIurfWEr",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "domain",
+			"value": "127.0.0.1:8000"
+		},
+		{
+			"key": "tournamentId",
+			"value": "16"
+		}
+	]
+}

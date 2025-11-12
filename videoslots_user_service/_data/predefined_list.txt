@@ -1,0 +1,2 @@
+user-service/app/:User Service
+user-service/config/:User Service (configuration)

@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<ruleset name="Custom ruleset">
+    <description>My rules for PHP CodeSniffer</description>
+    <!-- Reference https://pear.php.net/manual/en/package.php.php-codesniffer.annotated-ruleset.php -->
+    <!-- Run against the PHPCompatibility ruleset -->
+    <rule ref="PHPCompatibility">
+        <exclude-pattern>*\.(?!(php$|phtml$))</exclude-pattern>
+        <exclude-pattern>/vendor/*</exclude-pattern>
+        <exclude-pattern>.js</exclude-pattern>
+    </rule>
+
+</ruleset>

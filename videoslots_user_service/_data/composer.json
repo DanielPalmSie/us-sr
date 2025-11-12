@@ -1,0 +1,94 @@
+{
+    "name": "laravel/laravel",
+    "description": "The Laravel Framework.",
+    "keywords": [
+        "framework",
+        "laravel"
+    ],
+    "license": "MIT",
+    "type": "project",
+    "require": {
+        "php": "^7.4",
+        "fideloper/proxy": "^4.0",
+        "guzzlehttp/guzzle": "^7",
+        "laravel/framework": "8.83.19",
+        "laravel/helpers": "^1.5",
+        "laravel/tinker": "^2",
+        "rebing/graphql-laravel": "^8",
+        "symfony/console": "^5.4",
+        "symfony/var-dumper": "^5.4",
+        "videoslots/laraphive": "1.28.6",
+        "videoslots/sharded": "2.2.0"
+    },
+    "require-dev": {
+        "phpcompatibility/php-compatibility": "*",
+        "squizlabs/php_codesniffer": "*",
+        "filp/whoops": "~2.0",
+        "fzaninotto/faker": "~1.4",
+        "mockery/mockery": "~1.0",
+        "phpunit/phpunit": "^7.0",
+        "symfony/thanks": "^1.0",
+        "barryvdh/laravel-ide-helper": "^2.12",
+        "nunomaduro/collision": "^5",
+        "beyondcode/laravel-dump-server": "^1.8"
+    },
+    "repositories": [
+        {
+            "type": "git",
+            "url": "git@gitlab-ssh.videoslots.com:syx-api/laravel-sharded.git"
+        },
+        {
+            "type": "git",
+            "url": "git@gitlab-ssh.videoslots.com:syx-api/lara-phive.git"
+        }
+    ],
+    "autoload": {
+        "classmap": [
+            "database/seeds",
+            "database/factories"
+        ],
+        "psr-4": {
+            "App\\": "app/"
+        },
+        "files": [
+            "app/Libraries/helpers.php",
+            "app/Helpers/HttpConstants.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": []
+        }
+    },
+    "scripts": {
+        "post-root-package-install": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+        ],
+        "post-create-project-cmd": [
+            "@php artisan key:generate --ansi"
+        ],
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi",
+            "@php artisan clear-compiled",
+            "@php artisan view:clear",
+            "@php artisan config:clear"
+        ]
+    },
+    "config": {
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "classmap-authoritative": true,
+        "allow-plugins": {
+            "kylekatarnls/update-helper": true,
+            "symfony/thanks": true
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
